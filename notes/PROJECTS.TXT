@@ -1,0 +1,7 @@
+= Projects =
+
+Current projects:
+* [[+Jotinator]] - this note-taking program
+* [[+Retro Games]] - a list of games to try
+
+See also the [[Tasks]] list and the [[Home]] page.

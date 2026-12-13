@@ -1,0 +1,10 @@
+= Jotinator =
+
+Jotinator is a two-pane notebook: on the left the page tree (Index), on the right the page itself, with **bold**, headings, [[Tasks|links]] and checkboxes.
+
+* Each page is NAME.TXT; its subpages live in the directory NAME\ next to it.
+* Long titles are kept in the first line of each page ("= Title ="), so the 8.3 file names do not matter.
+* Runs in 8086 real mode with 256 KB of memory or more.
+
+Details: [[+Feature Notes]] (a subpage) and [[Retro Games]] (a sibling).
+Back to [[Projects]] or [[:Home]].

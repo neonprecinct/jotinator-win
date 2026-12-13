@@ -1,0 +1,6 @@
+= Wed 21 Oct 2026 =
+
+Started a notebook. It will be back - every morning.
+
+[*] Copy the boot disk
+[ ] Write the first notes - see [[:Projects:Jotinator]]

@@ -1,0 +1,25 @@
+= Home =
+
+Welcome to **Jotinator**, the Notes Wiki System: a small personal wiki for DOS. Remembers everything. Forgets nothing.
+
+== Start your own notebook ==
+This sample notebook lives in A:\NOTES. To start your own, press **Alt+N** (File > New Notebook...), type a directory such as C:\WORK and a title for its Home page. Press **Ctrl+O** (File > Open Notebook...) to open another notebook; the last four are listed in the File menu (Alt+1 to Alt+4).
+
+== Getting around ==
+* The left pane is the **Index**, a tree of all pages. Tab switches between the Index and this page.
+* Put the cursor on a link and press Enter to follow it. Backspace or Alt+Left goes back, Alt+Right goes forward.
+* F2 switches between __view__ and __edit__ mode. Ctrl+S saves.
+* Alt, F10 or Esc opens the menu bar. F1 shows all keys.
+
+== Some pages ==
+* [[Projects]] - things I am working on
+* [[Projects:Jotinator]] - a hierarchical link (Parent:Child)
+* [[Tasks]] - a checklist; Space toggles a checkbox
+* [[DOS Cheat Sheet]] - handy commands
+* [[Journal]] - press Alt+D for today's journal page
+* [[Ideas]] - this page does not exist yet (magenta link). Follow the link and it is created for you.
+
+== Markup ==
+= Heading =, **bold**, __highlight__, "* " bullets, [ ] open task, [*] done task, [x] dropped task, [[Page]], [[Parent:Child]], [[:Absolute:Page]], [[+Subpage]], [[Page|label]].
+
+Every page is a plain text file: A:\NOTES\HOME.TXT is this page, and the subpages of Projects live in A:\NOTES\PROJECTS\.

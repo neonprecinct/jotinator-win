@@ -1,0 +1,10 @@
+= Tasks =
+
+Things to do. In view mode Space toggles the checkbox under the cursor (Ctrl+T in edit mode).
+
+[ ] Read the [[Home]] page
+[*] Boot the Jotinator floppy
+[ ] Create a page by following a link to [[Ideas]]
+[ ] Search the notebook with Ctrl+F
+[ ] Show the backlinks of a page with Ctrl+B
+[x] Buy more floppy disks

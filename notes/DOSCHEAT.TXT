@@ -1,0 +1,12 @@
+= DOS Cheat Sheet =
+
+* DIR /W - wide directory listing
+* CHKDSK - check a disk and show the free space
+* MEM - show free memory
+* EDIT FILE.TXT - edit a text file
+* JOT - start Jotinator (last notebook used, else \NOTES on the current drive)
+* JOT /N - the same without the title screen
+* WIKI - always opens the sample notebook A:\NOTES
+* XCOPY A:\NOTES C:\NOTES /S - copy a whole notebook
+
+Back to [[Home]].

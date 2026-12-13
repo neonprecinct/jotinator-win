@@ -1,0 +1,3 @@
+= Journal =
+
+Daily notes. Press Alt+D to open (and create) today's page, which is stored as Journal:YYYY:MM:DD, for example [[Journal:2026:10:21]].

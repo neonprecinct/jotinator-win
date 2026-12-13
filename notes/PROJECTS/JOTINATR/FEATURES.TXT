@@ -1,0 +1,12 @@
+= Feature Notes =
+
+What Jotinator can do:
+
+[*] Index tree with expand / collapse
+[*] Links, backlinks and full text search
+[*] Journal pages (Alt+D)
+[*] Several notebooks (Alt+N, Ctrl+O, Alt+1..4)
+[*] Title screen (skip it with JOT /N)
+[ ] Write more notes
+
+Up: [[Jotinator]]. Also see [[Projects:Retro Games]].

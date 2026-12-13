@@ -1,0 +1,9 @@
+= Retro Games =
+
+Games to try on an old PC:
+
+[ ] A text adventure
+[ ] A space shooter in CGA colours
+[x] Anything that needs a 3D card
+
+Related: [[Jotinator]], [[Tasks]].

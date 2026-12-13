@@ -1,0 +1,221 @@
+/* JOTWIN.RC - Jotinator for Windows resources.  MIT License. */
+#include <windows.h>
+#include "JOTWIN.H"
+
+IDI_JOT ICON "JOTWIN.ICO"
+IDB_TOOLS BITMAP "TOOLS.BMP"
+11 BITMAP "TOOLMASK.BMP"
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New Notebook...\tAlt+N", CM_NEWNB
+        MENUITEM "&Open Notebook...\tCtrl+O", CM_OPENNB
+        MENUITEM SEPARATOR
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tAlt+X", CM_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z", CM_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", CM_CUT
+        MENUITEM "&Copy\tCtrl+C", CM_COPY
+        MENUITEM "&Paste\tCtrl+V", CM_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+G", CM_FIND
+        MENUITEM "Find &Next\tF3", CM_FINDNXT
+        MENUITEM SEPARATOR
+        MENUITEM "Insert &Link...\tCtrl+L", CM_INSLINK
+        MENUITEM "Insert &Date\tCtrl+D", CM_INSDATE
+        MENUITEM "Toggle Chec&kbox\tCtrl+T", CM_CHECK
+    END
+    POPUP "&Page"
+    BEGIN
+        MENUITEM "&New Page...\tCtrl+N", CM_NEWPAGE
+        MENUITEM "New &Subpage...\tCtrl+P", CM_NEWSUB
+        MENUITEM "&Rename...\tCtrl+R", CM_RENAME
+        MENUITEM "S&ave\tCtrl+S", CM_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "&Edit Mode\tF2", CM_EDITMODE
+        MENUITEM "&Move...", CM_MOVE
+        MENUITEM "&Delete...", CM_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "Res&can Notebook\tF5", CM_RESCAN
+    END
+    POPUP "&Go"
+    BEGIN
+        MENUITEM "&Back\tAlt+Left", CM_BACK
+        MENUITEM "&Forward\tAlt+Right", CM_FWD
+        MENUITEM SEPARATOR
+        MENUITEM "Follow &Link\tCtrl+Enter", CM_FOLLOW
+        MENUITEM "Back&links...\tCtrl+B", CM_BACKLNK
+        MENUITEM SEPARATOR
+        MENUITEM "&Today's Journal\tAlt+D", CM_TODAY
+        MENUITEM "&Parent Page\tAlt+Up", CM_PARENT
+        MENUITEM "&Home Page\tAlt+Home", CM_HOME
+        MENUITEM SEPARATOR
+        MENUITEM "&Switch Pane\tF6", CM_PANE
+    END
+    POPUP "&Search"
+    BEGIN
+        MENUITEM "&Search Notebook...\tCtrl+F", CM_SEARCH
+        MENUITEM "&Find in Page...\tCtrl+G", CM_FIND
+        MENUITEM "Find &Next\tF3", CM_FINDNXT
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Keys...\tF1", CM_HELP
+        MENUITEM SEPARATOR
+        MENUITEM "&About Jotinator...", CM_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "S", CM_SAVE, VIRTKEY, CONTROL
+    "N", CM_NEWPAGE, VIRTKEY, CONTROL
+    "P", CM_NEWSUB, VIRTKEY, CONTROL
+    "R", CM_RENAME, VIRTKEY, CONTROL
+    "F", CM_SEARCH, VIRTKEY, CONTROL
+    "G", CM_FIND, VIRTKEY, CONTROL
+    "B", CM_BACKLNK, VIRTKEY, CONTROL
+    "O", CM_OPENNB, VIRTKEY, CONTROL
+    "L", CM_INSLINK, VIRTKEY, CONTROL
+    "D", CM_INSDATE, VIRTKEY, CONTROL
+    "T", CM_CHECK, VIRTKEY, CONTROL
+    "Q", CM_EXIT, VIRTKEY, CONTROL
+    "Z", CM_UNDO, VIRTKEY, CONTROL
+    "X", CM_CUT, VIRTKEY, CONTROL
+    "C", CM_COPY, VIRTKEY, CONTROL
+    "V", CM_PASTE, VIRTKEY, CONTROL
+    "D", CM_TODAY, VIRTKEY, ALT
+    "N", CM_NEWNB, VIRTKEY, ALT
+    "X", CM_EXIT, VIRTKEY, ALT
+    "1", CM_RECENT1, VIRTKEY, ALT
+    "2", 104, VIRTKEY, ALT
+    "3", 105, VIRTKEY, ALT
+    "4", 106, VIRTKEY, ALT
+    VK_F1, CM_HELP, VIRTKEY
+    VK_F2, CM_EDITMODE, VIRTKEY
+    VK_F3, CM_FINDNXT, VIRTKEY
+    VK_F5, CM_RESCAN, VIRTKEY
+    VK_F6, CM_PANE, VIRTKEY
+    VK_TAB, CM_PANE, VIRTKEY
+    VK_TAB, CM_PANE, VIRTKEY, SHIFT
+    VK_LEFT, CM_BACK, VIRTKEY, ALT
+    VK_RIGHT, CM_FWD, VIRTKEY, ALT
+    VK_UP, CM_PARENT, VIRTKEY, ALT
+    VK_HOME, CM_HOME, VIRTKEY, ALT
+    VK_RETURN, CM_FOLLOW, VIRTKEY, CONTROL
+END
+
+IDD_INPUT DIALOG 20, 20, 220, 66
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Jotinator"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT "", IDC_PROMPT, 8, 8, 204, 10
+    EDITTEXT IDC_EDIT, 8, 21, 204, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 108, 44, 50, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 162, 44, 50, 14, WS_TABSTOP
+END
+
+IDD_NEWNB DIALOG 20, 20, 250, 108
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New Notebook"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT "&Directory for the new notebook (for example C:\\WORK):", -1, 8, 8, 234, 10
+    EDITTEXT IDC_EDIT, 8, 20, 180, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Browse...", IDC_BROWSE, 192, 19, 50, 14, WS_TABSTOP
+    LTEXT "&Title of its Home page:", -1, 8, 40, 234, 10
+    EDITTEXT IDC_EDIT2, 8, 52, 180, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "Missing directories are created.  A directory that already holds pages is simply opened.", -1, 8, 68, 234, 18
+    DEFPUSHBUTTON "OK", IDOK, 138, 88, 50, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 192, 88, 50, 14, WS_TABSTOP
+END
+
+IDD_OPENNB DIALOG 20, 20, 250, 128
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Open Notebook"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT "Notebook &directory (for example C:\\WORK):", -1, 8, 8, 234, 10
+    EDITTEXT IDC_EDIT, 8, 20, 180, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Browse...", IDC_BROWSE, 192, 19, 50, 14, WS_TABSTOP
+    LTEXT "&Recent notebooks:", -1, 8, 40, 180, 10
+    LISTBOX IDC_LIST, 8, 52, 180, 50, LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 138, 108, 50, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 192, 108, 50, 14, WS_TABSTOP
+END
+
+IDD_DIRPICK DIALOG 20, 20, 222, 146
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose Directory"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT "Directory:", -1, 8, 8, 36, 10
+    LTEXT "", IDC_CURDIR, 44, 8, 170, 10, SS_NOPREFIX
+    LISTBOX IDC_DIRS, 8, 22, 132, 98, LBS_SORT | LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT "Dri&ves:", -1, 8, 126, 28, 10
+    COMBOBOX IDC_DRIVES, 38, 124, 102, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 148, 22, 66, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 148, 40, 66, 14, WS_TABSTOP
+    PUSHBUTTON "&New Directory...", IDC_MKDIR, 148, 64, 66, 14, WS_TABSTOP
+    LTEXT "Double-click a directory to open it; OK chooses the directory shown at the top.", -1, 148, 86, 66, 40
+END
+
+IDD_LIST DIALOG 20, 20, 300, 170
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Jotinator"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT "", IDC_HEAD, 8, 8, 284, 10, SS_NOPREFIX
+    LISTBOX IDC_LIST, 8, 20, 284, 126, LBS_NOTIFY | LBS_USETABSTOPS | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    DEFPUSHBUTTON "&Go To", IDOK, 188, 150, 50, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 242, 150, 50, 14, WS_TABSTOP
+END
+
+IDD_ABOUT DIALOG 20, 20, 224, 172
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Jotinator"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON IDI_JOT, -1, 12, 10, 18, 20
+    LTEXT "Jotinator for Windows", -1, 44, 10, 172, 10
+    LTEXT "Version 1.00  -  Notes Wiki System", -1, 44, 21, 172, 10
+    LTEXT "A hierarchical notebook / personal wiki for Windows 3.1 and 3.11.", -1, 44, 35, 172, 18
+    LTEXT "Remembers everything.  Forgets nothing.", -1, 44, 55, 172, 10
+    LTEXT "Copyright (C) 2026 Jotinator Project", -1, 44, 67, 172, 10
+    LTEXT "MIT License", -1, 44, 78, 172, 10
+    LTEXT "", IDC_ABOUTUSER, 44, 92, 172, 20, SS_NOPREFIX
+    LTEXT "", IDC_ABOUTNB, 44, 114, 172, 36, SS_NOPREFIX
+    DEFPUSHBUTTON "OK", IDOK, 87, 152, 50, 14, WS_TABSTOP
+END
+
+IDD_KEYS DIALOG 10, 10, 340, 200
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Jotinator Keys"
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT IDC_EDIT, 6, 6, 328, 170, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 145, 181, 50, 14, WS_TABSTOP
+END
+
+IDD_WELCOME DIALOG 20, 20, 272, 104
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Welcome to Jotinator"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON IDI_JOT, -1, 10, 8, 18, 20
+    LTEXT "No notebook was found.  A notebook is a directory of pages.", IDC_W_TEXT, 40, 8, 224, 10
+    LTEXT "New Notebook  -  create one anywhere (for example C:\\WORK)", -1, 40, 24, 224, 10
+    LTEXT "Open Notebook  -  open an existing notebook directory", -1, 40, 36, 224, 10
+    LTEXT "", IDC_NOTE, 40, 48, 224, 10
+    DEFPUSHBUTTON "&New Notebook...", IDC_W_NEW, 8, 80, 62, 14, WS_TABSTOP
+    PUSHBUTTON "&Open Notebook...", IDC_W_OPEN, 74, 80, 62, 14, WS_TABSTOP
+    PUSHBUTTON "&Use", IDC_W_USE, 140, 80, 74, 14, WS_TABSTOP
+    PUSHBUTTON "&Quit", IDCANCEL, 218, 80, 46, 14, WS_TABSTOP
+END

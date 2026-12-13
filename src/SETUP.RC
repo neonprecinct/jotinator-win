@@ -1,0 +1,196 @@
+#include <windows.h>
+#include "SETUP.H"
+
+IDI_SETUP ICON SETUP.ICO
+IDI_JOT   ICON JOTWIN.ICO
+IDB_ART   BITMAP SETUPART.BMP
+
+#define SFONT FONT 8, "MS Sans Serif"
+#define SSTYLE STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+#define SCAP CAPTION "Jotinator for Windows Setup"
+
+IDD_WELCOME DIALOG 0, 0, 236, 112
+SSTYLE
+SCAP
+SFONT
+BEGIN
+    ICON IDI_SETUP, -1, 10, 10, 18, 20
+    LTEXT "Welcome to the Jotinator for Windows Setup program.", -1, 40, 10, 188, 10
+    LTEXT "Setup copies Jotinator, its sample notebook and its Read Me file to your hard disk and adds the Jotinator icon to Program Manager.", -1, 40, 26, 188, 26
+    LTEXT "Close any programs you are not using before you continue.  To install, choose Continue.  To leave Setup without installing, choose Exit Setup.", -1, 40, 56, 188, 26
+    DEFPUSHBUTTON "&Continue", IDOK, 66, 90, 56, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 128, 90, 56, 14, WS_TABSTOP
+END
+
+IDD_NAME DIALOG 0, 0, 236, 112
+SSTYLE
+SCAP
+SFONT
+BEGIN
+    LTEXT "Please type your full name in the box below.  You can also type the name of your organization.", -1, 10, 10, 216, 18
+    LTEXT "Setup uses this information for later installations, and Jotinator shows it in its About box.", -1, 10, 30, 216, 18
+    LTEXT "&Name:", -1, 10, 54, 44, 10
+    EDITTEXT IDC_NAME, 58, 52, 168, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "&Organization:", -1, 10, 70, 46, 10
+    EDITTEXT IDC_ORG, 58, 68, 168, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "&Continue", IDOK, 66, 92, 56, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 128, 92, 56, 14, WS_TABSTOP
+END
+
+IDD_CONFIRM DIALOG 0, 0, 216, 96
+SSTYLE
+CAPTION "Confirm Name Information"
+SFONT
+BEGIN
+    LTEXT "Please check that this information is correct:", -1, 10, 10, 196, 10
+    LTEXT "Name:", -1, 20, 26, 44, 10
+    LTEXT "", IDC_SHOWNAME, 70, 26, 136, 10, SS_NOPREFIX
+    LTEXT "Organization:", -1, 20, 38, 46, 10
+    LTEXT "", IDC_SHOWORG, 70, 38, 136, 10, SS_NOPREFIX
+    LTEXT "Choose OK to go on, or Change to type it again.", -1, 10, 56, 196, 10
+    DEFPUSHBUTTON "OK", IDOK, 50, 74, 56, 14, WS_TABSTOP
+    PUSHBUTTON "C&hange", IDC_CHANGE, 112, 74, 56, 14, WS_TABSTOP
+END
+
+IDD_LOCATION DIALOG 0, 0, 236, 104
+SSTYLE
+CAPTION "Installation Location"
+SFONT
+BEGIN
+    LTEXT "Setup will install Jotinator for Windows in this folder:", -1, 10, 10, 216, 10
+    LTEXT "", IDC_FOLDERTXT, 20, 26, 206, 10, SS_NOPREFIX
+    LTEXT "To install it somewhere else, choose Change Folder and pick or type another folder.  A folder that does not exist yet is created.", -1, 10, 44, 216, 26
+    DEFPUSHBUTTON "OK", IDOK, 14, 82, 64, 14, WS_TABSTOP
+    PUSHBUTTON "C&hange Folder...", IDC_CHFOLDER, 86, 82, 64, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 158, 82, 64, 14, WS_TABSTOP
+END
+
+IDD_FOLDER DIALOG 0, 0, 230, 150
+SSTYLE
+CAPTION "Change Folder"
+SFONT
+BEGIN
+    LTEXT "&Path:", -1, 8, 8, 24, 10
+    EDITTEXT IDC_PATH, 34, 6, 188, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "", IDC_CURDIR, 8, 24, 150, 10, SS_NOPREFIX
+    LTEXT "&Directories:", -1, 8, 36, 60, 10
+    LISTBOX IDC_DIRS, 8, 46, 150, 76, LBS_SORT | LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    LTEXT "Dri&ves:", -1, 8, 128, 28, 10
+    COMBOBOX IDC_DRIVES, 38, 126, 120, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 166, 46, 56, 14, WS_TABSTOP
+    PUSHBUTTON "Cancel", IDCANCEL, 166, 64, 56, 14, WS_TABSTOP
+END
+
+IDD_TYPE DIALOG 0, 0, 252, 150
+SSTYLE
+CAPTION "Choose the Type of Installation"
+SFONT
+BEGIN
+    LTEXT "To start the installation, click one of the buttons below.", -1, 10, 8, 232, 10
+    LTEXT "&Typical", -1, 54, 22, 80, 10
+    CONTROL "", IDC_TYPICAL, "Button", BS_OWNERDRAW | WS_TABSTOP, 12, 20, 34, 30
+    LTEXT "Jotinator and its Read Me file.  Start with an empty notebook of your own.", -1, 54, 32, 188, 18
+    LTEXT "C&omplete", -1, 54, 58, 80, 10
+    CONTROL "", IDC_COMPLETE, "Button", BS_OWNERDRAW | WS_TABSTOP, 12, 56, 34, 30
+    LTEXT "Everything, including the sample notebook that shows what Jotinator can do.", -1, 54, 68, 188, 18
+    LTEXT "C&ustom", -1, 54, 94, 80, 10
+    CONTROL "", IDC_CUSTOM, "Button", BS_OWNERDRAW | WS_TABSTOP, 12, 92, 34, 30
+    LTEXT "Pick the parts you want.  Recommended if disk space is short.", -1, 54, 104, 188, 18
+    LTEXT "Folder:", -1, 10, 132, 26, 10
+    LTEXT "", IDC_FOLDERTXT, 38, 132, 140, 10, SS_NOPREFIX
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 186, 128, 56, 14, WS_TABSTOP
+END
+
+IDD_CUSTOM DIALOG 0, 0, 252, 150
+SSTYLE
+CAPTION "Custom Installation"
+SFONT
+BEGIN
+    LTEXT "Check the parts you want to install; clear the ones you do not want.", -1, 10, 8, 232, 10
+    LTEXT "Options:", -1, 10, 22, 60, 10
+    CONTROL "&Program files", IDC_OPT1, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 34, 150, 12
+    RTEXT "", IDC_SIZE1, 180, 36, 60, 10
+    CONTROL "&Sample notebook", IDC_OPT2, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 48, 150, 12
+    RTEXT "", IDC_SIZE2, 180, 50, 60, 10
+    CONTROL "Help / &Read Me", IDC_OPT3, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 62, 150, 12
+    RTEXT "", IDC_SIZE3, 180, 64, 60, 10
+    LTEXT "", IDC_OPTDESC, 16, 78, 226, 18, SS_NOPREFIX
+    LTEXT "Folder:", -1, 10, 100, 26, 10
+    LTEXT "", IDC_FOLDERTXT, 38, 100, 140, 10, SS_NOPREFIX
+    LTEXT "", IDC_NEED, 10, 112, 170, 10, SS_NOPREFIX
+    LTEXT "", IDC_AVAIL, 10, 122, 170, 10, SS_NOPREFIX
+    DEFPUSHBUTTON "&Continue", IDOK, 186, 96, 56, 14, WS_TABSTOP
+    PUSHBUTTON "C&hange Folder...", IDC_CHFOLDER, 186, 112, 56, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 186, 128, 56, 14, WS_TABSTOP
+END
+
+IDD_GROUP DIALOG 0, 0, 236, 140
+SSTYLE
+CAPTION "Choose Program Group"
+SFONT
+BEGIN
+    LTEXT "Setup will put the Jotinator icons in the program group shown below.  You can type a new group name, or pick a group from the list of existing groups.", -1, 10, 8, 216, 26
+    LTEXT "&Program Group:", -1, 10, 38, 80, 10
+    EDITTEXT IDC_GROUPNAME, 10, 48, 216, 12, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "&Existing Groups:", -1, 10, 64, 80, 10
+    LISTBOX IDC_GROUPS, 10, 74, 152, 58, LBS_SORT | LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    DEFPUSHBUTTON "&Continue", IDOK, 170, 74, 56, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 170, 92, 56, 14, WS_TABSTOP
+END
+
+IDD_COPY DIALOG 0, 0, 220, 76
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_VISIBLE
+SCAP
+SFONT
+BEGIN
+    LTEXT "Copying files...", -1, 10, 8, 200, 10
+    LTEXT "", IDC_FILE, 10, 20, 200, 10, SS_NOPREFIX
+    CONTROL "", IDC_GAUGE, "JotGauge", WS_CHILD | WS_VISIBLE, 10, 34, 200, 12
+    PUSHBUTTON "Cancel", IDCANCEL, 82, 54, 56, 14, WS_TABSTOP
+END
+
+IDD_DONE DIALOG 0, 0, 220, 84
+SSTYLE
+SCAP
+SFONT
+BEGIN
+    ICON IDI_JOT, -1, 10, 10, 18, 20
+    LTEXT "Jotinator for Windows Setup was completed successfully.", -1, 40, 10, 170, 18
+    LTEXT "", IDC_DONETEXT, 40, 30, 170, 26, SS_NOPREFIX
+    DEFPUSHBUTTON "OK", IDOK, 50, 62, 56, 14, WS_TABSTOP
+    PUSHBUTTON "&Run Jotinator", IDC_RUN, 112, 62, 56, 14, WS_TABSTOP
+END
+
+IDD_EXITASK DIALOG 0, 0, 228, 94
+SSTYLE
+CAPTION "Exit Setup"
+SFONT
+BEGIN
+    ICON IDI_SETUP, IDC_SYSICON, 10, 10, 18, 20
+    LTEXT "Setup is not complete.  If you quit Setup now, Jotinator for Windows will not be installed.", -1, 40, 10, 180, 18
+    LTEXT "You can run Setup again at any time to finish the installation.", -1, 40, 32, 180, 18
+    LTEXT "To carry on installing, choose Resume.  To quit, choose Exit Setup.", -1, 40, 52, 180, 18
+    DEFPUSHBUTTON "&Resume", IDOK, 50, 74, 56, 14, WS_TABSTOP
+    PUSHBUTTON "E&xit Setup", IDC_EXIT, 122, 74, 56, 14, WS_TABSTOP
+END
+
+IDD_NOTDONE DIALOG 0, 0, 212, 70
+SSTYLE
+SCAP
+SFONT
+BEGIN
+    ICON IDI_SETUP, IDC_SYSICON, 10, 10, 18, 20
+    LTEXT "Jotinator for Windows Setup was not completed.", -1, 40, 10, 164, 10
+    LTEXT "", IDC_NOTDTEXT, 40, 24, 164, 20, SS_NOPREFIX
+    DEFPUSHBUTTON "OK", IDOK, 78, 50, 56, 14, WS_TABSTOP
+END
+
+IDD_MSG DIALOG 0, 0, 212, 70
+SSTYLE
+SCAP
+SFONT
+BEGIN
+    ICON IDI_SETUP, IDC_SYSICON, 10, 10, 18, 20
+    LTEXT "", IDC_MSGTEXT, 40, 10, 164, 34, SS_NOPREFIX
+    DEFPUSHBUTTON "OK", IDOK, 78, 50, 56, 14, WS_TABSTOP
+END
